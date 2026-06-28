@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homework | Present Simple &amp; Past Simple</title>
+<style>
+  :root {
+    --bg: #fdf6ee;
+    --surface: #ffffff;
+    --surface2: #fef9f4;
+    --border: #e8d9c8;
+    --accent: #c2845a;
+    --accent2: #6aab8e;
+    --accent3: #7a8fc2;
+    --text: #3a2e26;
+    --muted: #9e8e80;
+    --correct: #6aab8e;
+    --wrong: #d9605a;
+    --hl-past: #fde8b0;
+    --hl-past-b: #e8b84b;
+    --radius: 12px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); padding-bottom: 60px; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #fff5eb 0%, #fdecd8 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 32px 24px 24px;
+    text-align: center;
+  }
+  .header .label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .header .sub { color: var(--muted); font-size: 14px; }
+  .timer-badge {
+    display: inline-block; margin-top: 14px;
+    background: #fff8f0; border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--accent);
+  }
+
+  /* PROGRESS */
+  .progress-wrap { padding: 16px 24px 0; max-width: 820px; margin: 0 auto; }
+  .progress-bar-bg { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 0.4s ease; width: 0%; }
+  .progress-label { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: right; }
+
+  /* MAIN */
+  .main { max-width: 820px; margin: 0 auto; padding: 24px 16px 0; }
+
+  /* SECTION CARD */
+  .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 24px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .section-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--surface2); }
+  .section-num { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+  .section-title { font-size: 16px; font-weight: 600; }
+  .section-meta { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .section-body { padding: 20px; }
+
+  .instruction {
+    font-size: 13px; color: var(--text);
+    background: #fff8f0; border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 20px; line-height: 1.6;
+  }
+
+  /* INPUTS */
+  .gap-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .gap-num { font-size: 13px; color: var(--accent); font-weight: 700; min-width: 22px; padding-top: 9px; }
+  .gap-sentence { flex: 1; font-size: 15px; line-height: 1.8; min-width: 0; }
+  .gap-input {
+    background: var(--surface2); border: 1.5px solid var(--border); border-radius: 8px;
+    color: var(--text); font-size: 14px; padding: 6px 10px; width: 150px; outline: none; transition: border-color 0.2s;
+  }
+  .gap-input:focus { border-color: var(--accent); }
+  .gap-input.correct { border-color: var(--correct); background: #f0faf5; }
+  .gap-input.wrong { border-color: var(--wrong); background: #fdf2f2; }
+
+  /* MATCHING */
+  .match-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .match-item .letter { font-size: 12px; font-weight: 700; color: var(--accent); min-width: 18px; }
+  .match-select {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 6px;
+    color: var(--text); font-size: 13px; padding: 5px 8px; margin-left: auto; outline: none; cursor: pointer;
+  }
+  .match-select:focus { border-color: var(--accent); }
+  .match-select.correct { border-color: var(--correct); background: #f0faf5; }
+  .match-select.wrong { border-color: var(--wrong); background: #fdf2f2; }
+
+  /* ERROR CORRECTION */
+  .error-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .error-sentence { font-size: 15px; color: #a04040; margin-bottom: 10px; line-height: 1.6; font-style: italic; }
+  .error-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .error-input { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; padding: 8px 12px; outline: none; transition: border-color 0.2s; }
+  .error-input:focus { border-color: var(--accent); }
+  .error-input.correct { border-color: var(--correct); background: #f0faf5; }
+  .error-input.wrong { border-color: var(--wrong); background: #fdf2f2; }
+
+  /* WORD ORDER */
+  .wordorder-item { margin-bottom: 18px; }
+  .word-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .chip {
+    background: #fef4d6; border: 1px solid var(--hl-past-b); border-radius: 20px;
+    padding: 5px 12px; font-size: 13px; color: #7a5010; cursor: pointer; user-select: none; transition: opacity 0.15s;
+  }
+  .chip:hover { background: #fde8b0; }
+  .chip.used { opacity: 0.3; cursor: default; pointer-events: none; }
+  .wordorder-input { width: 100%; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; padding: 9px 12px; outline: none; transition: border-color 0.2s; }
+  .wordorder-input:focus { border-color: var(--accent); }
+  .wordorder-input.correct { border-color: var(--correct); background: #f0faf5; }
+  .wordorder-input.wrong { border-color: var(--wrong); background: #fdf2f2; }
+
+  /* READING */
+  .reading-passage { background: #fef9f4; border-left: 3px solid var(--accent2); border-radius: 0 8px 8px 0; padding: 16px 18px; font-size: 15px; line-height: 2; color: var(--text); margin-bottom: 20px; }
+  .choose-select {
+    background: var(--surface2); border: 1.5px solid var(--border); border-radius: 6px;
+    color: var(--text); font-size: 14px; padding: 3px 8px; outline: none; cursor: pointer; transition: border-color 0.2s;
+  }
+  .choose-select:focus { border-color: var(--accent); }
+  .choose-select.correct { border-color: var(--correct); background: #f0faf5; }
+  .choose-select.wrong { border-color: var(--wrong); background: #fdf2f2; }
+
+  /* WRITING */
+  .writing-prompt { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .writing-prompt-title { font-size: 14px; font-weight: 600; color: var(--accent2); margin-bottom: 6px; }
+  .writing-prompt-eg { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 10px; }
+  .writing-textarea { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; padding: 10px 12px; min-height: 110px; resize: vertical; outline: none; font-family: var(--font); line-height: 1.7; transition: border-color 0.2s; }
+  .writing-textarea:focus { border-color: var(--accent2); }
+  .word-count { font-size: 11px; color: var(--muted); margin-top: 4px; text-align: right; }
+
+  /* BUTTONS */
+  .check-btn { background: var(--accent); border: none; border-radius: 10px; color: #fff; cursor: pointer; font-size: 14px; font-weight: 600; padding: 10px 24px; margin-top: 14px; transition: opacity 0.2s, transform 0.1s; }
+  .check-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .check-btn.green { background: var(--accent2); }
+
+  /* FEEDBACK */
+  .feedback { margin-top: 12px; padding: 11px 16px; border-radius: 8px; font-size: 14px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.good { background: #f0faf5; border: 1px solid var(--correct); color: #2e6045; }
+  .feedback.ok { background: #fff8f0; border: 1px solid var(--accent); color: #7a4a20; }
+  .feedback.retry { background: #fdf2f2; border: 1px solid var(--wrong); color: #8a2020; }
+
+  /* SCORE */
+  .score-card { background: linear-gradient(135deg, #fff5eb, #fdecd8); border: 2px solid var(--accent); border-radius: var(--radius); padding: 28px 24px; text-align: center; display: none; margin-top: 24px; }
+  .score-card.show { display: block; }
+  .score-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .score-pct { font-size: 52px; font-weight: 800; color: var(--accent); }
+  .score-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  @media (max-width: 600px) {
+    .gap-input { width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="label">English Homework</div>
+  <h1>Present Simple &amp; Past Simple</h1>
+  <div class="sub">Grammar · Matching · Error Correction · Word Order · Reading · Writing</div>
+  <div class="timer-badge">⏱ ~45 minutes</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 of 7 sections complete</div>
+</div>
+
+<div class="main">
+
+  <!-- SECTION 1: PRESENT SIMPLE -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-title">Fill in the Gaps — Present Simple</div>
+      <div class="section-meta">~7 min</div>
+    </div>
+    <div class="section-body">
+      <div class="instruction">Write the correct form of the verb in brackets. Remember: add <strong>-s</strong> or <strong>-es</strong> for he / she / it.</div>
+      <div class="gap-item"><span class="gap-num">1.</span><span class="gap-sentence">I <input class="gap-input" id="p1q1" placeholder=""> (do) pilates three times every week.</span></div>
+      <div class="gap-item"><span class="gap-num">2.</span><span class="gap-sentence">My brothers <input class="gap-input" id="p1q2" placeholder=""> (not work) in a hospital.</span></div>
+      <div class="gap-item"><span class="gap-num">3.</span><span class="gap-sentence">A medical sales representative <input class="gap-input" id="p1q3" placeholder=""> (visit) many clinics every day.</span></div>
+      <div class="gap-item"><span class="gap-num">4.</span><span class="gap-sentence">Mehtap <input class="gap-input" id="p1q4" placeholder=""> (eat) a healthy breakfast every morning.</span></div>
+      <div class="gap-item"><span class="gap-num">5.</span><span class="gap-sentence">Clinic doctors <input class="gap-input" id="p1q5" placeholder=""> (have) very busy schedules.</span></div>
+      <button class="check-btn" onclick="checkSection(1)">Check Answers</button>
+      <div class="feedback" id="fb1"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: PAST SIMPLE -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num" style="background:var(--accent3)">2</div>
+      <div class="section-title">Fill in the Gaps — Past Simple</div>
+      <div class="section-meta">~7 min</div>
+    </div>
+    <div class="section-body">
+      <div class="instruction">Change the verb in brackets into the <strong>Past Simple</strong> tense.</div>
+      <div class="gap-item"><span class="gap-num">1.</span><span class="gap-sentence">Last week, I <input class="gap-input" id="p2q1" placeholder=""> (go) to a beautiful fitness studio.</span></div>
+      <div class="gap-item"><span class="gap-num">2.</span><span class="gap-sentence">Two days ago, I <input class="gap-input" id="p2q2" placeholder=""> (talk) to a new doctor about our product.</span></div>
+      <div class="gap-item"><span class="gap-num">3.</span><span class="gap-sentence">My brothers and I <input class="gap-input" id="p2q3" placeholder=""> (have) dinner together last weekend.</span></div>
+      <div class="gap-item"><span class="gap-num">4.</span><span class="gap-sentence">I <input class="gap-input" id="p2q4" placeholder=""> (not exercise) yesterday because I was very tired.</span></div>
+      <div class="gap-item"><span class="gap-num">5.</span><span class="gap-sentence">She <input class="gap-input" id="p2q5" placeholder=""> (buy) a new pilates mat last month.</span></div>
+      <button class="check-btn" onclick="checkSection(2)">Check Answers</button>
+      <div class="feedback" id="fb2"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: MATCHING -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num" style="background:var(--accent2)">3</div>
+      <div class="section-title">Match — Verb to Meaning</div>
+      <div class="section-meta">~6 min</div>
+    </div>
+    <div class="section-body">
+      <div class="instruction">Match each verb to its correct meaning. Choose from the drop-down menu.</div>
+      <div class="match-item"><span class="letter">A</span> to drive<select class="match-select" id="m1"><option value="">— select —</option><option value="2">to operate a car</option><option value="1">to contact by phone</option><option value="3">to swallow a liquid</option><option value="4">to stop sleeping</option><option value="5">to go to a place for work</option><option value="6">to do physical activity</option></select></div>
+      <div class="match-item"><span class="letter">B</span> to call<select class="match-select" id="m2"><option value="">— select —</option><option value="2">to operate a car</option><option value="1">to contact by phone</option><option value="3">to swallow a liquid</option><option value="4">to stop sleeping</option><option value="5">to go to a place for work</option><option value="6">to do physical activity</option></select></div>
+      <div class="match-item"><span class="letter">C</span> to drink<select class="match-select" id="m3"><option value="">— select —</option><option value="2">to operate a car</option><option value="1">to contact by phone</option><option value="3">to swallow a liquid</option><option value="4">to stop sleeping</option><option value="5">to go to a place for work</option><option value="6">to do physical activity</option></select></div>
+      <div class="match-item"><span class="letter">D</span> to wake up<select class="match-select" id="m4"><option value="">— select —</option><option value="2">to operate a car</option><option value="1">to contact by phone</option><option value="3">to swallow a liquid</option><option value="4">to stop sleeping</option><option value="5">to go to a place for work</option><option value="6">to do physical activity</option></select></div>
+      <div class="match-item"><span class="letter">E</span> to visit<select class="match-select" id="m5"><option value="">— select —</option><option value="2">to operate a car</option><option value="1">to contact by phone</option><option value="3">to swallow a liquid</option><option value="4">to stop sleeping</option><option value="5">to go to a place for work</option><option value="6">to do physical activity</option></select></div>
+      <div class="match-item"><span class="letter">F</span> to exercise<select class="match-select" id="m6"><option value="">— select —</option><option value="2">to operate a car</option><option value="1">to contact by phone</option><option value="3">to swallow a liquid</option><option value="4">to stop sleeping</option><option value="5">to go to a place for work</option><option value="6">to do physical activity</option></select></div>
+      <button class="check-btn" onclick="checkSection(3)">Check Answers</button>
+      <div class="feedback" id="fb3"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: ERROR CORRECTION -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num" style="background:#c26a7a">4</div>
+      <div class="section-title">Error Correction</div>
+      <div class="section-meta">~8 min</div>
+    </div>
+    <div class="section-body">
+      <div class="instruction">Each sentence has <strong>one mistake</strong>. Find the mistake and write the correct sentence in the box below.</div>
+      <div class="error-item">
+        <div class="error-sentence">1. "Last week, she go to a new clinic near the hospital."</div>
+        <div class="error-label">✏️ Correct sentence:</div>
+        <input class="error-input" id="e1" placeholder="">
+      </div>
+      <div class="error-item">
+        <div class="error-sentence">2. "Every morning, Mehtap drink a healthy smoothie before work."</div>
+        <div class="error-label">✏️ Correct sentence:</div>
+        <input class="error-input" id="e2" placeholder="">
+      </div>
+      <div class="error-item">
+        <div class="error-sentence">3. "I didn't went to pilates yesterday."</div>
+        <div class="error-label">✏️ Correct sentence:</div>
+        <input class="error-input" id="e3" placeholder="">
+      </div>
+      <div class="error-item">
+        <div class="error-sentence">4. "She speaked to three doctors last Tuesday."</div>
+        <div class="error-label">✏️ Correct sentence:</div>
+        <input class="error-input" id="e4" placeholder="">
+      </div>
+      <div class="error-item">
+        <div class="error-sentence">5. "My brothers works in an office, not a hospital."</div>
+        <div class="error-label">✏️ Correct sentence:</div>
+        <input class="error-input" id="e5" placeholder="">
+      </div>
+      <button class="check-btn" onclick="checkSection(4)">Check Answers</button>
+      <div class="feedback" id="fb4"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: WORD ORDER -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num" style="background:#9b8fd4">5</div>
+      <div class="section-title">Word Order</div>
+      <div class="section-meta">~7 min</div>
+    </div>
+    <div class="section-body">
+      <div class="instruction">Put the words in the correct order to make a sentence. You can click the words to add them, or type your answer directly.</div>
+      <div class="wordorder-item">
+        <div class="word-chips" id="chips_wo1">
+          <span class="chip" onclick="addWord(this,'wo1')">week</span><span class="chip" onclick="addWord(this,'wo1')">I</span><span class="chip" onclick="addWord(this,'wo1')">Last</span><span class="chip" onclick="addWord(this,'wo1')">visited</span><span class="chip" onclick="addWord(this,'wo1')">hospital</span><span class="chip" onclick="addWord(this,'wo1')">a</span><span class="chip" onclick="addWord(this,'wo1')">large</span>
+        </div>
+        <input class="wordorder-input" id="wo1" placeholder="Type your sentence here...">
+      </div>
+      <div class="wordorder-item">
+        <div class="word-chips" id="chips_wo2">
+          <span class="chip" onclick="addWord(this,'wo2')">every</span><span class="chip" onclick="addWord(this,'wo2')">She</span><span class="chip" onclick="addWord(this,'wo2')">day</span><span class="chip" onclick="addWord(this,'wo2')">wakes</span><span class="chip" onclick="addWord(this,'wo2')">seven</span><span class="chip" onclick="addWord(this,'wo2')">at</span><span class="chip" onclick="addWord(this,'wo2')">up</span>
+        </div>
+        <input class="wordorder-input" id="wo2" placeholder="Type your sentence here...">
+      </div>
+      <div class="wordorder-item">
+        <div class="word-chips" id="chips_wo3">
+          <span class="chip" onclick="addWord(this,'wo3')">brothers</span><span class="chip" onclick="addWord(this,'wo3')">Did</span><span class="chip" onclick="addWord(this,'wo3')">the</span><span class="chip" onclick="addWord(this,'wo3')">weekend</span><span class="chip" onclick="addWord(this,'wo3')">see</span><span class="chip" onclick="addWord(this,'wo3')">last</span><span class="chip" onclick="addWord(this,'wo3')">you</span><span class="chip" onclick="addWord(this,'wo3')">your</span>
+        </div>
+        <input class="wordorder-input" id="wo3" placeholder="Type your sentence here...">
+      </div>
+      <div class="wordorder-item">
+        <div class="word-chips" id="chips_wo4">
+          <span class="chip" onclick="addWord(this,'wo4')">new</span><span class="chip" onclick="addWord(this,'wo4')">bought</span><span class="chip" onclick="addWord(this,'wo4')">mat</span><span class="chip" onclick="addWord(this,'wo4')">She</span><span class="chip" onclick="addWord(this,'wo4')">pilates</span><span class="chip" onclick="addWord(this,'wo4')">a</span><span class="chip" onclick="addWord(this,'wo4')">yesterday</span>
+        </div>
+        <input class="wordorder-input" id="wo4" placeholder="Type your sentence here...">
+      </div>
+      <button class="check-btn" onclick="checkSection(5)">Check Answers</button>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: READING -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num" style="background:var(--accent2)">6</div>
+      <div class="section-title">Reading — Choose the Correct Tense</div>
+      <div class="section-meta">~6 min</div>
+    </div>
+    <div class="section-body">
+      <div class="instruction">Read the text. Choose the correct verb form from the drop-down menus.</div>
+      <div class="reading-passage">
+        Mehtap is a medical sales representative. Every day, she
+        <select class="choose-select" id="c1"><option value="">—</option><option value="wakes up">wakes up</option><option value="woke up">woke up</option></select>
+        at 7:00 AM and drinks a healthy smoothie.<br><br>
+        However, two weeks ago, her schedule changed. She
+        <select class="choose-select" id="c2"><option value="">—</option><option value="is">is</option><option value="was">was</option></select>
+        away from her English lessons because work was very busy.<br><br>
+        Yesterday, she
+        <select class="choose-select" id="c3"><option value="">—</option><option value="visits">visits</option><option value="visited">visited</option></select>
+        a large hospital and
+        <select class="choose-select" id="c4"><option value="">—</option><option value="speaks">speaks</option><option value="spoke">spoke</option></select>
+        to three cardiologists.<br><br>
+        Now, she is happy to be back. Tomorrow morning, she
+        <select class="choose-select" id="c5"><option value="">—</option><option value="does">does</option><option value="did">did</option></select>
+        pilates because she loves to stay strong.
+      </div>
+      <button class="check-btn" onclick="checkSection(6)">Check Answers</button>
+      <div class="feedback" id="fb6"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: WRITING -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num" style="background:#c26a7a">7</div>
+      <div class="section-title">Writing Challenge</div>
+      <div class="section-meta">~6 min</div>
+    </div>
+    <div class="section-body">
+      <div class="instruction">Write <strong>3–5 sentences</strong> for each topic. Use the tense shown.</div>
+      <div class="writing-prompt">
+        <div class="writing-prompt-title">Topic 1 — My Healthy Weekend &nbsp;<span style="font-size:11px;color:var(--muted);font-weight:400">(Past Simple)</span></div>
+        <div class="writing-prompt-eg">Example: "Last Saturday, I went to a pilates class. I ate a fresh salad for lunch..."</div>
+        <textarea class="writing-textarea" id="w1" oninput="countWords(this,'wc1')" placeholder="Write your answer here..."></textarea>
+        <div class="word-count" id="wc1">0 words</div>
+      </div>
+      <div class="writing-prompt">
+        <div class="writing-prompt-title">Topic 2 — My Work Routine &nbsp;<span style="font-size:11px;color:var(--muted);font-weight:400">(Present Simple)</span></div>
+        <div class="writing-prompt-eg">Example: "Every Monday, I call new doctors. I drive to different clinics..."</div>
+        <textarea class="writing-textarea" id="w2" oninput="countWords(this,'wc2')" placeholder="Write your answer here..."></textarea>
+        <div class="word-count" id="wc2">0 words</div>
+      </div>
+      <button class="check-btn green" onclick="markWritingDone()">I Have Finished Writing ✓</button>
+      <div class="feedback" id="fb7"></div>
+    </div>
+  </div>
+
+  <!-- SCORE -->
+  <div class="score-card" id="scoreCard">
+    <div class="score-title">🎉 Homework Complete!</div>
+    <div class="score-pct" id="scorePct">—</div>
+    <div class="score-sub" id="scoreSub"></div>
+  </div>
+
+</div>
+
+<script>
+const KEYS = {
+  p1: { p1q1:["do"], p1q2:["don't work","do not work","dont work"], p1q3:["visits"], p1q4:["eats"], p1q5:["have"] },
+  p2: { p2q1:["went"], p2q2:["talked"], p2q3:["had"], p2q4:["didn't exercise","did not exercise","didnt exercise"], p2q5:["bought"] },
+  match: { m1:"2", m2:"1", m3:"3", m4:"4", m5:"5", m6:"6" },
+  errors: {
+    e1:["she went","went to a new clinic"],
+    e2:["drinks a healthy smoothie","mehtap drinks"],
+    e3:["didn't go","did not go"],
+    e4:["spoke to","she spoke"],
+    e5:["brothers work","my brothers work"]
+  },
+  wordorder: {
+    wo1:["last week i visited a large hospital","last week, i visited a large hospital"],
+    wo2:["she wakes up every day at seven","she wakes up at seven every day"],
+    wo3:["did you see your brothers last weekend"],
+    wo4:["she bought a new pilates mat yesterday","yesterday she bought a new pilates mat"]
+  },
+  choose: { c1:"wakes up", c2:"was", c3:"visited", c4:"spoke", c5:"does" }
+};
+
+const sectionDone = {1:false,2:false,3:false,4:false,5:false,6:false,7:false};
+const sectionScores = {};
+
+function normalize(s){ return s.trim().toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' '); }
+
+function checkSection(n){
+  let correct=0, total=0;
+  if(n===1){ const qs=Object.keys(KEYS.p1); total=qs.length; qs.forEach(id=>{ const el=document.getElementById(id); const ok=KEYS.p1[id].some(a=>normalize(a)===normalize(el.value)); el.classList.toggle('correct',ok); el.classList.toggle('wrong',!ok&&el.value.trim()!==''); if(ok)correct++; }); }
+  else if(n===2){ const qs=Object.keys(KEYS.p2); total=qs.length; qs.forEach(id=>{ const el=document.getElementById(id); const ok=KEYS.p2[id].some(a=>normalize(a)===normalize(el.value)); el.classList.toggle('correct',ok); el.classList.toggle('wrong',!ok&&el.value.trim()!==''); if(ok)correct++; }); }
+  else if(n===3){ const qs=Object.keys(KEYS.match); total=qs.length; qs.forEach(id=>{ const el=document.getElementById(id); const ok=el.value===KEYS.match[id]; el.classList.toggle('correct',ok); el.classList.toggle('wrong',!ok&&el.value!==''); if(ok)correct++; }); }
+  else if(n===4){ const qs=Object.keys(KEYS.errors); total=qs.length; qs.forEach(id=>{ const el=document.getElementById(id); const val=normalize(el.value); const ok=KEYS.errors[id].some(p=>val.includes(normalize(p))); el.classList.toggle('correct',ok); el.classList.toggle('wrong',!ok&&val.length>0); if(ok)correct++; }); }
+  else if(n===5){ const qs=Object.keys(KEYS.wordorder); total=qs.length; qs.forEach(id=>{ const el=document.getElementById(id); const val=normalize(el.value); const ok=KEYS.wordorder[id].some(a=>normalize(a)===val); el.classList.toggle('correct',ok); el.classList.toggle('wrong',!ok&&val.length>0); if(ok)correct++; }); }
+  else if(n===6){ const qs=Object.keys(KEYS.choose); total=qs.length; qs.forEach(id=>{ const el=document.getElementById(id); const ok=el.value===KEYS.choose[id]; el.classList.toggle('correct',ok); el.classList.toggle('wrong',!ok&&el.value!==''); if(ok)correct++; }); }
+
+  const fb=document.getElementById('fb'+n);
+  const pct=total>0?Math.round((correct/total)*100):0;
+  sectionScores[n]={correct,total};
+  sectionDone[n]=true;
+  fb.className='feedback show '+(pct===100?'good':pct>=60?'ok':'retry');
+  fb.textContent=pct===100?`✓ Perfect! All ${total} correct.`:pct>=60?`Good effort! ${correct} of ${total} correct. Review the highlighted answers.`:`${correct} of ${total} correct. Try the highlighted ones again.`;
+  updateProgress();
+}
+
+function markWritingDone(){
+  const w1=document.getElementById('w1').value.trim();
+  const w2=document.getElementById('w2').value.trim();
+  const fb=document.getElementById('fb7');
+  if(!w1&&!w2){ fb.className='feedback show retry'; fb.textContent='Please write something for both topics before finishing.'; return; }
+  sectionDone[7]=true; sectionScores[7]={correct:1,total:1};
+  fb.className='feedback show good';
+  fb.textContent='✓ Great job! Your teacher will check your writing in the next lesson.';
+  updateProgress();
+}
+
+function updateProgress(){
+  const done=Object.values(sectionDone).filter(Boolean).length;
+  const pct=Math.round((done/7)*100);
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=`${done} of 7 sections complete`;
+  if(done===7){
+    let tc=0,tq=0;
+    Object.values(sectionScores).forEach(s=>{tc+=s.correct;tq+=s.total;});
+    const overall=Math.round((tc/tq)*100);
+    const card=document.getElementById('scoreCard');
+    card.className='score-card show';
+    document.getElementById('scorePct').textContent=overall+'%';
+    document.getElementById('scoreSub').textContent=overall===100?'Excellent! 100% — fantastic work!':overall>=80?'Great job! Well done.':overall>=60?'Good effort! Keep practising.':'Keep going — review and try again!';
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function addWord(chip,inputId){
+  const input=document.getElementById(inputId);
+  input.value=input.value?input.value+' '+chip.textContent:chip.textContent;
+  chip.classList.add('used');
+}
+
+function countWords(el,countId){
+  const words=el.value.trim().split(/\s+/).filter(w=>w.length>0);
+  document.getElementById(countId).textContent=words.length+' word'+(words.length!==1?'s':'');
+}
+</script>
+</body>
+</html>

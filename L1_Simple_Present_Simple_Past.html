@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson — Simple Past &amp; Present Simple</title>
+<style>
+  :root {
+    --bg: #fdf6ee;
+    --surface: #ffffff;
+    --surface2: #fef9f4;
+    --border: #e8d9c8;
+    --accent: #c2845a;
+    --accent2: #6aab8e;
+    --accent3: #7a8fc2;
+    --accent4: #c26a7a;
+    --text: #3a2e26;
+    --muted: #9e8e80;
+    --highlight-past: #fde8b0;
+    --highlight-past-border: #e8b84b;
+    --highlight-present: #d4eee3;
+    --highlight-present-border: #6aab8e;
+    --radius: 12px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #fff5eb 0%, #fdecd8 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 36px 24px 28px;
+    text-align: center;
+  }
+  .header .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .header h1 { font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .header .sub { color: var(--muted); font-size: 14px; }
+  .header .badges { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .badge-past { background: #fef4d6; border-color: var(--highlight-past-border); color: #8a6520; }
+  .badge-present { background: var(--highlight-present); border-color: var(--highlight-present-border); color: #2e7055; }
+  .badge-time { background: #ebe8f8; border-color: #9b8fd4; color: #4a3d8a; }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 28px 16px 0; }
+
+  /* SECTION CARDS */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface2);
+    transition: background 0.2s;
+  }
+  .section-head:hover { background: #fef2e6; }
+  .section-icon {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .section-title { font-size: 15px; font-weight: 700; flex: 1; color: var(--text); }
+  .section-arrow { font-size: 11px; color: var(--muted); transition: transform 0.25s; }
+  .section-head.open .section-arrow { transform: rotate(180deg); }
+  .section-body { display: none; padding: 22px 20px; }
+  .section-body.open { display: block; }
+
+  /* INTRO NOTE */
+  .intro-note {
+    background: #fff8f0;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  /* GRAMMAR TABLES */
+  .grammar-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .grammar-box {
+    border-radius: 10px;
+    padding: 16px;
+    border: 2px solid;
+  }
+  .grammar-box.past { background: #fef9ee; border-color: var(--highlight-past-border); }
+  .grammar-box.present { background: #f2fbf6; border-color: var(--highlight-present-border); }
+  .grammar-box h4 {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 12px; font-weight: 700;
+  }
+  .grammar-box.past h4 { color: #8a6520; }
+  .grammar-box.present h4 { color: #2e7055; }
+
+  .formula {
+    background: rgba(255,255,255,0.8);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .formula strong { font-weight: 700; }
+  .f-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* VERB TABLE */
+  .verb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .verb-table th {
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+    font-weight: 700;
+  }
+  .verb-table th.col-inf { color: var(--muted); }
+  .verb-table th.col-pres { color: #2e7055; background: #f2fbf6; }
+  .verb-table th.col-pres2 { color: #2e7055; background: #e8f7ef; }
+  .verb-table th.col-past { color: #8a6520; background: #fef9ee; }
+  .verb-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+  .verb-table tr:last-child td { border-bottom: none; }
+  .verb-table tr:hover td { background: #fffaf4; }
+  .td-pres { background: #f8fdf9; color: #2e5040; }
+  .td-pres2 { background: #f2fbf6; color: #2e5040; }
+  .td-past { background: #fefaf0; color: #6b4f18; font-weight: 600; }
+  .td-irr { color: #c26a2a; font-weight: 700; }
+  .td-inf { color: var(--muted); }
+
+  .col-note {
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 2px;
+  }
+
+  /* HIGHLIGHT SPANS */
+  .hl-past {
+    background: var(--highlight-past);
+    border-bottom: 2px solid var(--highlight-past-border);
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-weight: 700;
+    color: #7a5010;
+  }
+  .hl-present {
+    background: var(--highlight-present);
+    border-bottom: 2px solid var(--highlight-present-border);
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-weight: 700;
+    color: #2e6045;
+  }
+  .hl-time {
+    background: #ebe8f8;
+    border-bottom: 2px solid #9b8fd4;
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-weight: 600;
+    color: #4a3d8a;
+    font-size: 0.95em;
+  }
+
+  /* EXAMPLE SENTENCES */
+  .example-block { margin-bottom: 18px; }
+  .example-block h5 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .example-sentence {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+  .example-note {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    padding: 0 2px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); }
+
+  /* TIME EXPRESSIONS */
+  .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .time-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .time-box h5 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .time-box.past-time h5 { color: #8a6520; }
+  .time-box.present-time h5 { color: #2e7055; }
+  .time-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .time-chip {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .tc-past { background: #fef4d6; border-color: var(--highlight-past-border); color: #7a5010; }
+  .tc-present { background: var(--highlight-present); border-color: var(--highlight-present-border); color: #2e6045; }
+
+  /* CONVERSATION SECTION */
+  .conv-intro {
+    background: #fff5eb;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent3);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+  .conv-group { margin-bottom: 20px; }
+  .conv-group-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent3);
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .conv-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .conv-q { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+  .conv-answer {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .conv-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-style: italic; }
+
+  /* GAMES SECTION */
+  .game-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .game-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .game-desc { font-size: 13px; line-height: 1.7; color: var(--muted); margin-bottom: 10px; }
+  .game-steps { list-style: decimal; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+  .game-steps li { font-size: 13px; line-height: 1.6; color: var(--text); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    background: #fef4d6;
+    border: 1px solid var(--highlight-past-border);
+    border-radius: 16px;
+    padding: 4px 12px;
+    font-size: 13px;
+    color: #7a5010;
+    font-weight: 600;
+  }
+
+  /* RULE BOXES */
+  .rule-box {
+    background: #fff8f0;
+    border: 1px solid #e8c89a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .rule-box strong { color: var(--accent); }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+
+  @media (max-width: 600px) {
+    .grammar-wrap { grid-template-columns: 1fr; }
+    .time-grid { grid-template-columns: 1fr; }
+    .verb-table th, .verb-table td { padding: 6px 6px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="label">English Lesson</div>
+  <h1>Simple Past &amp; Present Simple</h1>
+  <div class="sub">Grammar · Time Expressions · Conversation Practice</div>
+  <div class="badges">
+    <span class="badge badge-past">🕐 Simple Past</span>
+    <span class="badge badge-present">✅ Present Simple</span>
+    <span class="badge badge-time">⏱ Time Expressions</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SECTION 1: WHAT IS SIMPLE PAST? -->
+  <div class="section-card">
+    <div class="section-head open" onclick="toggle(this)">
+      <div class="section-icon" style="background:#fef4d6; font-size:20px">🕐</div>
+      <div class="section-title">1. What is the Simple Past?</div>
+      <div class="section-arrow">▼</div>
+    </div>
+    <div class="section-body open">
+      <div class="intro-note">
+        We use the <strong>Simple Past</strong> to talk about actions and events that are <strong>finished</strong>. They happened at a specific time in the past — yesterday, last week, two years ago.
+      </div>
+
+      <div class="grammar-wrap">
+        <div class="grammar-box past">
+          <h4>✅ Positive (affirmative)</h4>
+          <div class="formula">
+            <strong>Subject + Past Verb</strong>
+            <div class="f-sub">I <strong>went</strong> to the clinic.</div>
+            <div class="f-sub">She <strong>visited</strong> a doctor.</div>
+          </div>
+          <div class="formula">
+            💡 Regular verbs: add <strong>-ed</strong><br>
+            visit → <strong>visited</strong> &nbsp;·&nbsp; call → <strong>called</strong>
+          </div>
+          <div class="formula">
+            💡 Irregular verbs: change form!<br>
+            go → <strong>went</strong> &nbsp;·&nbsp; eat → <strong>ate</strong>
+          </div>
+        </div>
+
+        <div class="grammar-box past">
+          <h4>❌ Negative</h4>
+          <div class="formula">
+            <strong>Subject + didn't + base verb</strong>
+            <div class="f-sub">I <strong>didn't go</strong> to pilates.</div>
+            <div class="f-sub">She <strong>didn't visit</strong> the hospital.</div>
+          </div>
+          <div class="formula">
+            💡 <strong>didn't</strong> = did not<br>
+            After <strong>didn't</strong>, always use the BASE verb.<br>
+            ✗ didn't <del>went</del> &nbsp;&nbsp; ✓ didn't <strong>go</strong>
+          </div>
+        </div>
+
+        <div class="grammar-box past" style="grid-column: 1 / -1">
+          <h4>❓ Questions</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+            <div class="formula">
+              <strong>Did + subject + base verb?</strong>
+              <div class="f-sub">Did you <strong>go</strong> to pilates?</div>
+              <div class="f-sub">Did she <strong>visit</strong> the clinic?</div>
+            </div>
+            <div class="formula">
+              <strong>Short answers:</strong>
+              <div class="f-sub">Yes, I <strong>did.</strong></div>
+              <div class="f-sub">No, I <strong>didn't.</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        ⭐ <strong>Important rule:</strong> In negative sentences and questions, always use the <strong>base form</strong> of the verb — never the past form.<br>
+        ✗ Did you <del>went</del>? &nbsp;&nbsp; ✓ Did you <strong>go</strong>?<br>
+        ✗ She didn't <del>bought</del>. &nbsp;&nbsp; ✓ She didn't <strong>buy</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: PRESENT vs PAST SIDE BY SIDE -->
+  <div class="section-card">
+    <div class="section-head open" onclick="toggle(this)">
+      <div class="section-icon" style="background:#e8f7ef; font-size:20px">⚖️</div>
+      <div class="section-title">2. Simple Past vs. Present Simple — Side by Side</div>
+      <div class="section-arrow">▼</div>
+    </div>
+    <div class="section-body open">
+      <div class="intro-note">
+        We use <strong>Present Simple</strong> for things that happen <em>regularly</em>, habits, and general facts.<br>
+        We use <strong>Simple Past</strong> for things that <em>happened and finished</em> in the past.
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="hl-present">green</span> = Present Simple</div>
+        <div class="legend-item"><span class="hl-past">yellow</span> = Simple Past (past verb)</div>
+        <div class="legend-item"><span class="hl-time">purple</span> = time expression</div>
+      </div>
+
+      <div class="grammar-wrap">
+        <div class="grammar-box present">
+          <h4>✅ Present Simple</h4>
+          <div class="formula">Subject + base verb (+ s/es for he/she/it)<br>
+          <div class="f-sub">Use for: habits, routines, facts</div>
+          </div>
+        </div>
+        <div class="grammar-box past">
+          <h4>🕐 Simple Past</h4>
+          <div class="formula">Subject + past verb (regular: -ed / irregular: changes)<br>
+          <div class="f-sub">Use for: finished events in the past</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-block">
+        <h5>Example sentences — Mehtap's life</h5>
+
+        <div class="example-sentence">
+          Every morning, Mehtap <span class="hl-present">drinks</span> a healthy smoothie.
+          <div class="example-note">→ Present Simple: this is her daily routine.</div>
+        </div>
+        <div class="example-sentence">
+          <span class="hl-time">Yesterday morning</span>, Mehtap <span class="hl-past">drank</span> a green smoothie before work.
+          <div class="example-note">→ Simple Past: this happened and finished yesterday.</div>
+        </div>
+
+        <hr>
+
+        <div class="example-sentence">
+          She <span class="hl-present">visits</span> clinics and hospitals every week.
+          <div class="example-note">→ Present Simple: part of her regular work routine.</div>
+        </div>
+        <div class="example-sentence">
+          <span class="hl-time">Last Tuesday</span>, she <span class="hl-past">visited</span> a large hospital near the city centre.
+          <div class="example-note">→ Simple Past: a specific, finished event.</div>
+        </div>
+
+        <hr>
+
+        <div class="example-sentence">
+          I <span class="hl-present">go</span> to pilates three times a week.
+          <div class="example-note">→ Present Simple: a regular habit.</div>
+        </div>
+        <div class="example-sentence">
+          <span class="hl-time">Last Saturday</span>, I <span class="hl-past">went</span> to a new pilates studio with a friend.
+          <div class="example-note">→ Simple Past: one specific event in the past.</div>
+        </div>
+
+        <hr>
+
+        <div class="example-sentence">
+          My brothers <span class="hl-present">work</span> in an office.
+          <div class="example-note">→ Present Simple: a fact about their jobs right now.</div>
+        </div>
+        <div class="example-sentence">
+          <span class="hl-time">Last weekend</span>, my brothers and I <span class="hl-past">had</span> dinner together at home.
+          <div class="example-note">→ Simple Past: a finished event last weekend.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: TIME EXPRESSIONS -->
+  <div class="section-card">
+    <div class="section-head open" onclick="toggle(this)">
+      <div class="section-icon" style="background:#ebe8f8; font-size:20px">⏱</div>
+      <div class="section-title">3. Time Expressions — When Did It Happen?</div>
+      <div class="section-arrow">▼</div>
+    </div>
+    <div class="section-body open">
+      <div class="intro-note">
+        Time expressions are words and phrases that tell us <strong>when</strong> something happens. They are a big clue for which tense to use!
+      </div>
+
+      <div class="time-grid">
+        <div class="time-box past-time">
+          <h5>🕐 Simple Past — use these</h5>
+          <div class="time-chips">
+            <span class="time-chip tc-past">yesterday</span>
+            <span class="time-chip tc-past">last week</span>
+            <span class="time-chip tc-past">last Monday</span>
+            <span class="time-chip tc-past">last month</span>
+            <span class="time-chip tc-past">last year</span>
+            <span class="time-chip tc-past">two days ago</span>
+            <span class="time-chip tc-past">three years ago</span>
+            <span class="time-chip tc-past">in 2020</span>
+            <span class="time-chip tc-past">this morning</span>
+            <span class="time-chip tc-past">when I was young</span>
+          </div>
+        </div>
+        <div class="time-box present-time">
+          <h5>✅ Present Simple — use these</h5>
+          <div class="time-chips">
+            <span class="time-chip tc-present">every day</span>
+            <span class="time-chip tc-present">every week</span>
+            <span class="time-chip tc-present">every Monday</span>
+            <span class="time-chip tc-present">always</span>
+            <span class="time-chip tc-present">usually</span>
+            <span class="time-chip tc-present">often</span>
+            <span class="time-chip tc-present">sometimes</span>
+            <span class="time-chip tc-present">never</span>
+            <span class="time-chip tc-present">three times a week</span>
+            <span class="time-chip tc-present">on Mondays</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="example-block">
+          <h5>Time expressions in action</h5>
+          <div class="example-sentence">
+            <span class="hl-time">Every morning</span>, I <span class="hl-present">eat</span> a healthy breakfast.
+          </div>
+          <div class="example-sentence">
+            <span class="hl-time">Yesterday morning</span>, I <span class="hl-past">ate</span> eggs and avocado for breakfast.
+          </div>
+          <div class="example-sentence">
+            She <span class="hl-present">calls</span> new doctors <span class="hl-time">every week</span>.
+          </div>
+          <div class="example-sentence">
+            She <span class="hl-past">called</span> a cardiologist <span class="hl-time">two days ago</span>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: VERB BANK -->
+  <div class="section-card">
+    <div class="section-head open" onclick="toggle(this)">
+      <div class="section-icon" style="background:#f0f5ff; font-size:20px">📋</div>
+      <div class="section-title">4. Verb Table — Your Word Bank</div>
+      <div class="section-arrow">▼</div>
+    </div>
+    <div class="section-body open">
+      <div class="intro-note">
+        In <strong>Present Simple</strong>, there are two forms:
+        <br>• <strong>I / You / We / They</strong> → base verb &nbsp; (e.g. I <em>go</em>, they <em>visit</em>)
+        <br>• <strong>He / She / It</strong> → add <strong>-s</strong> or <strong>-es</strong> &nbsp; (e.g. she <em>goes</em>, he <em>visits</em>)
+        <br><br>
+        In <strong>Simple Past</strong>, the verb is the <strong>same for everyone</strong> — I, you, he, she, we, they all use the same past form.
+        <br>Irregular past forms are shown in <span style="color:#c26a2a;font-weight:700">orange</span>.
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="verb-table">
+          <thead>
+            <tr>
+              <th class="col-inf">Infinitive</th>
+              <th class="col-pres">
+                Present Simple<br>
+                <span class="col-note">I / You / We / They</span>
+              </th>
+              <th class="col-pres2">
+                Present Simple<br>
+                <span class="col-note">He / She / It (+ s/es)</span>
+              </th>
+              <th class="col-past">
+                Simple Past<br>
+                <span class="col-note">Everyone — I / She / They…</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-inf">to be</td>
+              <td class="td-pres">am / are</td>
+              <td class="td-pres2">is</td>
+              <td class="td-past td-irr">was / were</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to buy</td>
+              <td class="td-pres">buy</td>
+              <td class="td-pres2">buys</td>
+              <td class="td-past td-irr">bought</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to call</td>
+              <td class="td-pres">call</td>
+              <td class="td-pres2">calls</td>
+              <td class="td-past">called</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to do</td>
+              <td class="td-pres">do</td>
+              <td class="td-pres2">does</td>
+              <td class="td-past td-irr">did</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to drink</td>
+              <td class="td-pres">drink</td>
+              <td class="td-pres2">drinks</td>
+              <td class="td-past td-irr">drank</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to drive</td>
+              <td class="td-pres">drive</td>
+              <td class="td-pres2">drives</td>
+              <td class="td-past td-irr">drove</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to eat</td>
+              <td class="td-pres">eat</td>
+              <td class="td-pres2">eats</td>
+              <td class="td-past td-irr">ate</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to exercise</td>
+              <td class="td-pres">exercise</td>
+              <td class="td-pres2">exercises</td>
+              <td class="td-past">exercised</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to go</td>
+              <td class="td-pres">go</td>
+              <td class="td-pres2">goes</td>
+              <td class="td-past td-irr">went</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to have</td>
+              <td class="td-pres">have</td>
+              <td class="td-pres2">has</td>
+              <td class="td-past td-irr">had</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to speak</td>
+              <td class="td-pres">speak</td>
+              <td class="td-pres2">speaks</td>
+              <td class="td-past td-irr">spoke</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to visit</td>
+              <td class="td-pres">visit</td>
+              <td class="td-pres2">visits</td>
+              <td class="td-past">visited</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to wake up</td>
+              <td class="td-pres">wake up</td>
+              <td class="td-pres2">wakes up</td>
+              <td class="td-past td-irr">woke up</td>
+            </tr>
+            <tr>
+              <td class="td-inf">to work</td>
+              <td class="td-pres">work</td>
+              <td class="td-pres2">works</td>
+              <td class="td-past">worked</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: CONVERSATION PRACTICE -->
+  <div class="section-card">
+    <div class="section-head open" onclick="toggle(this)">
+      <div class="section-icon" style="background:#fce8f0; font-size:20px">💬</div>
+      <div class="section-title">5. Conversation Practice — Questions &amp; Model Answers</div>
+      <div class="section-arrow">▼</div>
+    </div>
+    <div class="section-body open">
+
+      <div class="conv-intro">
+        Your teacher will ask you these questions. Read the <strong>model answers</strong> below to see how to use Simple Past in your replies. The <span class="hl-past">past verbs</span> are highlighted in yellow and the <span class="hl-time">time expressions</span> are in purple. Try to answer in your own words too!
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="hl-past">yellow</span> = Simple Past verb</div>
+        <div class="legend-item"><span class="hl-time">purple</span> = time expression</div>
+      </div>
+
+      <div class="conv-group">
+        <div class="conv-group-title">🔁 Reconnecting after the break</div>
+
+        <div class="conv-item">
+          <div class="conv-q">❓ "Did you have a busy two weeks?"</div>
+          <div class="conv-label">Model answer:</div>
+          <div class="conv-answer">
+            Yes, I <span class="hl-past">did</span>! <span class="hl-time">Last week</span>, I <span class="hl-past">worked</span> every day. I <span class="hl-past">visited</span> three different hospitals.
+          </div>
+        </div>
+
+        <div class="conv-item">
+          <div class="conv-q">❓ "Did you travel, or did you stay at home?"</div>
+          <div class="conv-label">Model answer:</div>
+          <div class="conv-answer">
+            I <span class="hl-past">stayed</span> at home. I <span class="hl-past">didn't travel</span> anywhere — work <span class="hl-past">was</span> very busy.
+          </div>
+        </div>
+
+        <div class="conv-item">
+          <div class="conv-q">❓ "Did you miss practising English?"</div>
+          <div class="conv-label">Model answer:</div>
+          <div class="conv-answer">
+            Yes, I <span class="hl-past">missed</span> our lessons! I <span class="hl-past">didn't practise</span> much <span class="hl-time">last week</span>, but I <span class="hl-past">tried</span> to read some English words at work.
+          </div>
+        </div>
+      </div>
+
+      <div class="conv-group">
+        <div class="conv-group-title">🧘 Healthy living &amp; pilates</div>
+
+        <div class="conv-item">
+          <div class="conv-q">❓ "Did you go to pilates last week?"</div>
+          <div class="conv-label">Model answer:</div>
+          <div class="conv-answer">
+            No, I <span class="hl-past">didn't go</span> <span class="hl-time">last week</span> — I <span class="hl-past">was</span> too tired. But <span class="hl-time">two weeks ago</span> I <span class="hl-past">went</span> three times!
+          </div>
+        </div>
+
+        <div class="conv-item">
+          <div class="conv-q">❓ "Did you cook any healthy food during your break?"</div>
+          <div class="conv-label">Model answer:</div>
+          <div class="conv-answer">
+            Yes! <span class="hl-time">Last Sunday</span>, I <span class="hl-past">cooked</span> a big salad and <span class="hl-past">made</span> a green smoothie. It <span class="hl-past">was</span> delicious.
+          </div>
+        </div>
+      </div>
+
+      <div class="conv-group">
+        <div class="conv-group-title">💼 Medical sales update</div>
+
+        <div class="conv-item">
+          <div class="conv-q">❓ "Did you visit any doctors or hospitals recently?"</div>
+          <div class="conv-label">Model answer:</div>
+          <div class="conv-answer">
+            Yes, I <span class="hl-past">visited</span> a large hospital <span class="hl-time">two days ago</span>. I <span class="hl-past">spoke</span> to two cardiologists about our products.
+          </div>
+        </div>
+
+        <div class="conv-item">
+          <div class="conv-q">❓ "Was your work very busy or stressful last week?"</div>
+          <div class="conv-label">Model answer:</div>
+          <div class="conv-answer">
+            Yes, it <span class="hl-past">was</span> very busy! I <span class="hl-past">drove</span> to four different clinics and I <span class="hl-past">didn't finish</span> work until 7 PM.
+          </div>
+        </div>
+      </div>
+
+      <div class="conv-group">
+        <div class="conv-group-title">👨‍👩‍👦 Family catch-up</div>
+
+        <div class="conv-item">
+          <div class="conv-q">❓ "Did you see your family during your break?"</div>
+          <div class="conv-label">Model answer:</div>
+          <div class="conv-answer">
+            Yes! My brothers and I <span class="hl-past">had</span> dinner together <span class="hl-time">last Saturday</span>. We <span class="hl-past">cooked</span> at home and <span class="hl-past">watched</span> a film.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 6: WARM-UP GAMES -->
+  <div class="section-card">
+    <div class="section-head" onclick="toggle(this)">
+      <div class="section-icon" style="background:#f0fce8; font-size:20px">🎲</div>
+      <div class="section-title">6. Games to Practise at Home</div>
+      <div class="section-arrow">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="intro-note">
+        These games are great to play with friends or family to practise your English! You can also play them at the start of our next lesson.
+      </div>
+
+      <div class="game-box">
+        <div class="game-title">🎯 Game 1 — True or False?</div>
+        <div class="game-desc">A fun game to practise Simple Past. Great with one or more friends!</div>
+        <ol class="game-steps">
+          <li>One person says two sentences about their last week — one <strong>true</strong>, one <strong>lie</strong>.</li>
+          <li>Use the past verbs below to help you.</li>
+          <li>The other person(s) guess which one is the lie!</li>
+          <li>Example: <em>"Last week, I went to a pilates class."</em> / <em>"Yesterday, I ate sushi for dinner."</em></li>
+        </ol>
+        <div style="margin-top:10px; font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600; letter-spacing:1px; text-transform:uppercase;">Useful verbs:</div>
+        <div class="chip-row">
+          <span class="chip">went</span><span class="chip">ate</span><span class="chip">did</span>
+          <span class="chip">had</span><span class="chip">bought</span><span class="chip">visited</span>
+          <span class="chip">spoke</span><span class="chip">drove</span>
+        </div>
+      </div>
+
+      <div class="game-box">
+        <div class="game-title">⚡ Game 2 — 30-Second Word Sprint</div>
+        <div class="game-desc">A fast vocabulary game — great for warming up your brain!</div>
+        <ol class="game-steps">
+          <li>One person says a topic — for example: <em>Healthy Food</em>.</li>
+          <li>Start a timer for <strong>30 seconds</strong>.</li>
+          <li>Say as many English words as you can for that topic. No sentences — just words!</li>
+          <li>Count your words. The person with the most words wins!</li>
+        </ol>
+        <div style="margin-top:10px; font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600; letter-spacing:1px; text-transform:uppercase;">Try these topics:</div>
+        <div class="chip-row">
+          <span class="chip" style="background:#d4eee3;border-color:#6aab8e;color:#2e6045">Healthy Food</span>
+          <span class="chip" style="background:#d4eee3;border-color:#6aab8e;color:#2e6045">Fitness &amp; Pilates</span>
+          <span class="chip" style="background:#d4eee3;border-color:#6aab8e;color:#2e6045">At the Hospital</span>
+          <span class="chip" style="background:#d4eee3;border-color:#6aab8e;color:#2e6045">Things at Home</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggle(head){
+  const body = head.nextElementSibling;
+  const isOpen = head.classList.contains('open');
+  head.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+// Open all on load
+document.querySelectorAll('.section-head').forEach(h => {
+  if(h.classList.contains('open')) h.nextElementSibling.classList.add('open');
+});
+</script>
+</body>
+</html>
